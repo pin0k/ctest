@@ -1,0 +1,139 @@
+@use "../../styles/common/variables" as v;
+@use "../../styles/common/fonts" as f;
+
+.logo {
+  display: grid;
+  grid-template:
+    "logo"
+    "title";
+  align-items: flex-start;
+  height: min-content;
+  position: relative;
+  @media (min-width: v.$desktop-width) {
+    grid-template:
+      "logo title";
+    align-items: center;
+    height: 100%;
+ }
+ &__image-wrap {
+    position: relative;
+    grid-area: logo;
+    max-width: 750px;
+    z-index: 1;
+    &::before {
+      position: absolute;
+      content: "";
+      border: 4px solid v.$white;
+      border-radius: 5px;
+      background: v.$background-2;
+      transform: rotate(15deg);
+      width: 45px;
+      height: 45px;
+      top: -50px;
+      left: 0;
+      z-index: -1;
+      @media (min-width: v.$desktop-width) {
+        top: 164px;
+        left: -74px;
+      }
+    }
+    @media (min-width: v.$desktop-width) {
+      box-sizing: content-box;
+      margin-left: 124px;
+    }
+  }
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    @media (min-width: v.$desktop-width) {
+      width: 750px;
+      height: 750px;
+    }
+  }
+  &__title-wrap {
+    grid-area: title;
+    grid-row: 1/-1;
+    width: fit-content;
+    margin-top: 40px;
+    z-index: 1;
+    &::before {
+      position: absolute;
+      content: "";
+      border: 2px solid v.$white;
+      border-radius: 3px;
+      width: 25px;
+      height: 25px;
+      background: v.$background-2;
+      transform: rotate(-45deg);
+      top: 0;
+      right: 0;
+      z-index: -1;
+      @media (min-width: v.$desktop-width) {
+        top: 232px;
+        right: 252px;
+      }
+    }
+    &::after {
+      position: absolute;
+      content: "";
+      border: 4px solid v.$white;
+      border-radius: 5px;
+      width: 65px;
+      height: 65px;
+      background: v.$background-2;
+      transform: rotate(-45deg);
+      bottom: 0;
+      right: 0;
+      z-index: -1;
+      @media (min-width: v.$desktop-width) {
+        bottom: -40px;
+        right: 826px;
+      }
+    }
+    @media (min-width: v.$tablet-width) {
+      margin-top: 280px;
+      grid-column: 1 / -1;
+      grid-row: 1;
+      z-index: 1;
+    }
+    @media (min-width: v.$tablet-1200) {
+      justify-self: end;   
+      align-self: baseline;
+      margin-right: 108px;
+    }
+    @media (min-width: v.$desktop-width) {
+      justify-self: end;   
+      align-self: baseline;
+      margin-right: 108px;
+    }
+  }
+  &__title {
+    font-family: v.$second-family;
+    letter-spacing: 0.02em;
+    font-weight: 900;
+    font-size: 4rem;
+    line-height: 120%;
+    color: v.$white;
+    @media (min-width: v.$tablet-width) {
+      font-size: 8rem;
+    }
+    @media (min-width: v.$desktop-width) {
+      font-size: 12.5rem;
+    }
+  }
+  &__description {
+    font-family: v.$font-family;
+    font-weight: 500;
+    font-size: 2.2rem;
+    letter-spacing: 0.02em;
+    line-height: 140%;
+    color: v.$white;
+    max-width: 816px;
+    @media (min-width: v.$tablet-width) {
+      font-size: 3rem;
+      margin: -20px 0 0 12px;
+    }
+  }
+}

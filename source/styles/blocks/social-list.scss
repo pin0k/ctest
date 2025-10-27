@@ -1,0 +1,112 @@
+@use "../../styles/common/variables" as v;
+
+.social-list {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  &::before {
+    position: absolute;
+    content: "";
+    background-image: url("/icons/stack.svg#circle-2");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 338px 90px;
+    width: 338px;
+    height: 90px;
+    bottom: -30px;
+    left: -100px;
+    z-index: -1;
+
+    @media (min-width: v.$tablet-width) {
+      background-size: 584px 337px;
+      width: 584px;
+      height: 337px;
+      left: -88px;
+      bottom: -58px;
+    }
+
+    @media (min-width: v.$desktop-width) {
+      background-size: 584px 337px;
+      width: 584px;
+      height: 337px;
+      left: -88px;
+      bottom: -58px;
+    }
+  }
+
+  &::after {
+    position: absolute;
+    content: "";
+    background-image: url("/icons/stack.svg#grid-2");
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 178px;
+    height: 50px;
+    bottom: 100px;
+    right: 50px;
+    z-index: -1;
+
+    @media (min-width: v.$desktop-width) {
+      width: 354px;
+      height: 99px;
+      bottom: 118px;
+      right: 0;
+    }
+  }
+
+  @media (min-width: v.$tablet-width) {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    column-gap: 32px;
+  }
+
+  @media (min-width: v.$desktop-width) {
+    margin-top: -20px;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    width: 72px;
+    height: 72px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: v.$background;
+    border-radius: 50%;
+  }
+
+  &__link--fb {
+    background-image: url("/icons/stack.svg#fb");
+    &:hover,
+    &:focus {
+      background-image: url("/icons/stack.svg#fb-orange");
+    }
+  }
+
+  &__link--inst {
+    background-image: url("/icons/stack.svg#inst");
+    &:hover,
+    &:focus {
+      background-image: url("/icons/stack.svg#inst-orange");
+    }
+  }
+
+  &__link--lnk {
+    background-image: url("/icons/stack.svg#link");
+    &:hover,
+    &:focus {
+      background-image: url("/icons/stack.svg#link-orange");
+    }
+  }
+
+  &__link--tg {
+    background-image: url("/icons/stack.svg#tg");
+    &:hover,
+    &:focus {
+      background-image: url("/icons/stack.svg#tg-orange");
+    }
+  }
+}

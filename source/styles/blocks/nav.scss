@@ -1,0 +1,135 @@
+@use "../../styles/common/variables" as v;
+@use "../../styles/common/fonts" as f;
+
+.nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+
+    @media (min-width: v.$tablet-width) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    @media (min-width: v.$desktop-width) {
+        align-items: end;
+    }
+
+    &::after {
+        position: absolute;
+        content: "";
+        background-image: url("/icons/stack.svg#circle-1");
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 218px;
+        height: 218px;
+        top: -30px;
+        right: -16px;
+        z-index: -1;
+
+        @media (min-width: v.$tablet-width) {
+            left: inherit;
+            right: -16px;
+        }
+
+        @media (min-width: v.$desktop-width) {
+            clip-path: inset(0px 15px 0 0);
+            width: 435px;
+            height: 435px;
+            left: auto;
+            top: 0;
+            right: -100px;
+        }
+    }
+
+    &__list {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+
+        @media (min-width: v.$tablet-width) {
+            flex-direction: row;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: v.$desktop-width) {
+            margin-left: 184px;
+        }
+
+        &::before {
+            position: absolute;
+            content: "";
+            background-image: url("/icons/stack.svg#grid-1");
+            background-repeat: no-repeat;
+            background-position: center;
+            width: 178px;
+            height: 22px;
+            left: 0;
+            z-index: -1;
+
+            @media (min-width: v.$desktop-width) {
+                width: 354px;
+                height: 42px;
+                top: 0;
+                left: -350px;
+            }
+        }
+
+        &::after {
+            position: absolute;
+            content: "";
+            background-image: url("/icons/stack.svg#line");
+            background-repeat: no-repeat;
+            background-position: center;
+            width: 284px;
+            height: 184px;
+            top: -50px;
+            right: calc(100% - 200px);
+            z-index: -1;
+
+            @media (min-width: v.$tablet-width) {
+                top: -62px;
+                right: 20%;
+            }
+
+            @media (min-width: v.$desktop-width) {
+                width: 592px;
+                height: 236px;
+                top: -72px;
+                right: -586px;
+            }
+        }
+    }
+
+    &__list-item {
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+
+        @media (min-width: v.$tablet-width) {
+            width: fit-content;
+        }
+    }
+
+    &__list-link {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 5px 10px;
+        font-family: v.$font-family;
+        font-size: 1.5rem;
+        text-transform: uppercase;
+        color: v.$white;
+
+        &:hover,
+        &:active,
+        &:focus {
+            color: v.$orange;
+        }
+    }
+}

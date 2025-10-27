@@ -1,0 +1,18 @@
+@use "../../styles/common/variables" as v;
+
+.page {
+
+  &__body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100dvh;
+    margin: 0;
+    font-family: v.$font-family;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 140%;
+    letter-spacing: 0.02em;
+    color: v.$white;
+    background-color: v.$background;
+  }
+}

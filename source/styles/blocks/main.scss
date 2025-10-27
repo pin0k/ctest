@@ -1,0 +1,12 @@
+@use "../../styles/common/variables" as v;
+
+.main {
+  grid-row: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  @media (min-width: v.$desktop-width) {
+    margin: 54px 0;
+  }
+}
+    

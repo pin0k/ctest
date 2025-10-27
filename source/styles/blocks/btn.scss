@@ -1,0 +1,73 @@
+@use "../../styles/common/variables" as v;
+
+.btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  max-width: 80px;
+  padding: 2px 15px;
+  background-color: transparent;
+  border: none;
+  font-family: v.$font-family;
+  font-weight: 500;
+  text-align: center;
+  color: v.$white;
+  cursor: pointer;
+  transition: transform 2s ease;
+
+  @media (min-width: v.$tablet-width) {
+    position: relative;
+  }
+
+  @media (min-width: v.$tablet-width) {
+    margin-right: -16px;
+  }
+
+  svg {
+    margin: 10px;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: v.$white;
+  }
+
+  &:hover,
+  &:active,
+  &:focus {
+    transform: rotate(360deg);
+
+    rect {
+      fill: v.$orange;
+    }
+
+    &::before,
+    &::after {
+      background-color: v.$orange;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    transform: none;
+
+    &:hover {
+      rect {
+        fill: v.$white;
+      }
+
+      &::before,
+      &::after {
+        background-color: v.$white;
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+/* GLOBAL */
+@use "./common/variables";
+@use "./common/reset-src";
+@use "./common/global";
+@use "./common/fonts";
+
+/* BLOCKS */
+@use "./blocks/container";
+@use "./blocks/btn";
+@use "./blocks/page";
+@use "./blocks/header";
+@use "./blocks/main";
+@use "./blocks/logo";
+@use "./blocks/footer";
+@use "./blocks/nav";
+@use "./blocks/social-list";
